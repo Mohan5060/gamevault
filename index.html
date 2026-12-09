@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       GameVault – Online Game Store (HTML structure only)
+       Frontend demo: cart, login and sign up are visual placeholders.
+       No JavaScript, no backend, no payment processing.
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GameVault – discover, explore and shop video games across PC, PlayStation and Xbox.">
+  <title>GameVault – Your Next Adventure Starts Here</title>
+
+  <style>
+    /* ============================================================
+       CSS GOES HERE (to be written by the UI/CSS developer)
+
+       Design brief
+       - Dark theme: black / charcoal backgrounds
+       - Accents: neon purple, blue and cyan
+       - Rounded corners, smooth hover effects, modern typography
+       - Layout with CSS Grid + Flexbox, responsive (mobile / tablet / desktop)
+
+       Page map (top to bottom)
+       .site-header     -> navigation bar
+       .hero            -> banner (#home)
+       .featured        -> 6 featured game cards (#store)
+       .categories      -> 8 category cards (#categories)
+       .offers          -> limited-time deals (#offers)
+       .bestsellers     -> popular games with ratings
+       .why-us          -> why choose us (#about)
+       .newsletter      -> email signup
+       .site-footer     -> footer
+       ============================================================ */
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       A. NAVIGATION BAR
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container header__inner">
+
+      <!-- Logo -->
+      <a href="#home" class="logo" aria-label="GameVault home">
+        <span class="logo__mark" aria-hidden="true">🎮</span>
+        <span class="logo__text">GameVault</span>
+      </a>
+
+      <!-- Main navigation -->
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#store">Store</a></li>
+          <li><a class="nav__link" href="#categories">Categories</a></li>
+          <li><a class="nav__link" href="#offers">Offers</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- Search bar (placeholder – does not search anything) -->
+      <form class="search" role="search" action="#">
+        <label class="visually-hidden" for="site-search">Search games</label>
+        <input class="search__input" type="search" id="site-search" name="q" placeholder="Search games...">
+        <button class="search__button" type="button" aria-label="Search">🔍</button>
+      </form>
+
+      <!-- Account + cart actions (visual placeholders only) -->
+      <div class="header__actions">
+        <button class="btn btn--ghost" type="button">Login</button>
+        <button class="btn btn--primary" type="button">Sign Up</button>
+
+        <!-- Shopping cart icon (placeholder) -->
+        <button class="cart" type="button" aria-label="Shopping cart">
+          <svg class="cart__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+          </svg>
+          <span class="cart__count">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============================================================
+         B. HERO SECTION
+         ============================================================ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <!-- Featured game background image (decorative) -->
+      <img class="hero__bg" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_hero.jpg" alt="">
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Featured: Cyberpunk 2077</p>
+          <h1 class="hero__title" id="hero-title">Your Next Adventure Starts Here</h1>
+          <p class="hero__text">
+            Discover thousands of games for PC, PlayStation and Xbox. Explore top titles,
+            grab limited-time discounts and find your next favourite world.
+          </p>
+          <div class="hero__buttons">
+            <a href="#store" class="btn btn--primary btn--large">Explore Games</a>
+            <a href="#offers" class="btn btn--ghost btn--large">See Offers</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         C. FEATURED GAMES (6 cards)
+         Every card uses the same structure, so one CSS rule styles all.
+         ============================================================ -->
+    <section class="featured section" id="store" aria-labelledby="featured-title">
+      <div class="container">
+
+        <header class="section__header">
+          <h2 class="section__title" id="featured-title">Featured Games</h2>
+          <p class="section__subtitle">Hand-picked blockbusters at great prices.</p>
+        </header>
+
+        <div class="game-grid">
+
+          <!-- Card 1: Red Dead Redemption 2 -->
+          <article class="game-card">
+            <div class="game-card__media">
+              <img class="game-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2 cover art" width="460" height="215" loading="lazy">
+              <span class="badge badge--discount">-60%</span>
+            </div>
+            <div class="game-card__body">
+              <h3 class="game-card__title">Red Dead Redemption 2</h3>
+              <p class="game-card__genre">Action-Adventure · Open World</p>
+              <ul class="platforms" aria-label="Platforms">
+                <li class="platforms__item">PC</li>
+                <li class="platforms__item">PlayStation</li>
+                <li class="platforms__item">Xbox</li>
+              </ul>
+              <p class="price">
+                <del class="price__original">$59.99</del>
+                <strong class="price__current">$23.99</strong>
+              </p>
+              <div class="game-card__actions">
+                <a href="#" class="btn btn--ghost">View Details</a>
+                <button type="button" class="btn btn--primary">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Cyberpunk 2077 -->
+          <article class="game-card">
+            <div class="game-card__media">
+              <img class="game-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Cyberpunk 2077 cover art" width="460" height="215" loading="lazy">
+              <span class="badge badge--discount">-50%</span>
+            </div>
+            <div class="game-card__body">
+              <h3 class="game-card__title">Cyberpunk 2077</h3>
+              <p class="game-card__genre">RPG · Open World</p>
+              <ul class="platforms" aria-label="Platforms">
+                <li class="platforms__item">PC</li>
+                <li class="platforms__item">PlayStation</li>
+                <li class="platforms__item">Xbox</li>
+              </ul>
+              <p class="price">
+                <del class="price__original">$59.99</del>
+                <strong class="price__current">$29.99</strong>
+              </p>
+              <div class="game-card__actions">
+                <a href="#" class="btn btn--ghost">View Details</a>
+                <button type="button" class="btn btn--primary">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Grand Theft Auto V -->
+          <article class="game-card">
+            <div class="game-card__media">
+              <img class="game-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg" alt="Grand Theft Auto V cover art" width="460" height="215" loading="lazy">
+              <span class="badge badge--discount">-50%</span>
+            </div>
+            <div class="game-card__body">
+              <h3 class="game-card__title">Grand Theft Auto V</h3>
+              <p class="game-card__genre">Action · Open World</p>
+              <ul class="platforms" aria-label="Platforms">
+                <li class="platforms__item">PC</li>
+                <li class="platforms__item">PlayStation</li>
+                <li class="platforms__item">Xbox</li>
+              </ul>
+              <p class="price">
+                <del class="price__original">$29.99</del>
+                <strong class="price__current">$14.99</strong>
+              </p>
+              <div class="game-card__actions">
+                <a href="#" class="btn btn--ghost">View Details</a>
+                <button type="button" class="btn btn--primary">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Elden Ring -->
+          <article class="game-card">
+            <div class="game-card__media">
+              <img class="game-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" alt="Elden Ring cover art" width="460" height="215" loading="lazy">
+              <span class="badge badge--discount">-30%</span>
+            </div>
+            <div class="game-card__body">
+              <h3 class="game-card__title">Elden Ring</h3>
+              <p class="game-card__genre">Action RPG · Open World</p>
+              <ul class="platforms" aria-label="Platforms">
+                <li class="platforms__item">PC</li>
+                <li class="platforms__item">PlayStation</li>
+                <li class="platforms__item">Xbox</li>
+              </ul>
+              <p class="price">
+                <del class="price__original">$59.99</del>
+                <strong class="price__current">$41.99</strong>
+              </p>
+              <div class="game-card__actions">
+                <a href="#" class="btn btn--ghost">View Details</a>
+                <button type="button" class="btn btn--primary">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: God of War -->
+          <article class="game-card">
+            <div class="game-card__media">
+              <img class="game-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg" alt="God of War cover art" width="460" height="215" loading="lazy">
+              <span class="badge badge--discount">-50%</span>
+            </div>
+            <div class="game-card__body">
+              <h3 class="game-card__title">God of War</h3>
+              <p class="game-card__genre">Action-Adventure</p>
+              <ul class="platforms" aria-label="Platforms">
+                <li class="platforms__item">PC</li>
+                <li class="platforms__item">PlayStation</li>
+              </ul>
+              <p class="price">
+                <del class="price__original">$49.99</del>
+                <strong class="price__current">$24.99</strong>
+              </p>
+              <div class="game-card__actions">
+                <a href="#" class="btn btn--ghost">View Details</a>
+                <button type="button" class="btn btn--primary">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: Forza Horizon 5 -->
+          <article class="game-card">
+            <div class="game-card__media">
+              <img class="game-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/header.jpg" alt="Forza Horizon 5 cover art" width="460" height="215" loading="lazy">
+              <span class="badge badge--discount">-40%</span>
+            </div>
+            <div class="game-card__body">
+              <h3 class="game-card__title">Forza Horizon 5</h3>
+              <p class="game-card__genre">Racing · Open World</p>
+              <ul class="platforms" aria-label="Platforms">
+                <li class="platforms__item">PC</li>
+                <li class="platforms__item">Xbox</li>
+              </ul>
+              <p class="price">
+                <del class="price__original">$59.99</del>
+                <strong class="price__current">$35.99</strong>
+              </p>
+              <div class="game-card__actions">
+                <a href="#" class="btn btn--ghost">View Details</a>
+                <button type="button" class="btn btn--primary">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.game-grid -->
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         D. GAME CATEGORIES (8 cards)
+         ============================================================ -->
+    <section class="categories section" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+
+        <header class="section__header">
+          <h2 class="section__title" id="categories-title">Browse by Category</h2>
+          <p class="section__subtitle">Find the kind of game you're in the mood for.</p>
+        </header>
+
+        <div class="category-grid">
+
+          <a href="#store" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">⚔️</span>
+            <h3 class="category-card__title">Action</h3>
+            <p class="category-card__text">Fast, intense and full of combat.</p>
+          </a>
+
+          <a href="#store" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">🧭</span>
+            <h3 class="category-card__title">Adventure</h3>
+            <p class="category-card__text">Story-driven journeys and exploration.</p>
+          </a>
+
+          <a href="#store" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">🏎️</span>
+            <h3 class="category-card__title">Racing</h3>
+            <p class="category-card__text">Speed, drifts and photo finishes.</p>
+          </a>
+
+          <a href="#store" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">🛡️</span>
+            <h3 class="category-card__title">RPG</h3>
+            <p class="category-card__text">Build your hero and shape the story.</p>
+          </a>
+
+          <a href="#store" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">🎯</span>
+            <h3 class="category-card__title">Shooting</h3>
+            <p class="category-card__text">Precision, reflexes and teamwork.</p>
+          </a>
+
+          <a href="#store" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">⚽</span>
+            <h3 class="category-card__title">Sports</h3>
+            <p class="category-card__text">Football, basketball and more.</p>
+          </a>
+
+          <a href="#store" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">🌍</span>
+            <h3 class="category-card__title">Open World</h3>
+            <p class="category-card__text">Huge maps to explore your way.</p>
+          </a>
+
+          <a href="#store" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">♟️</span>
+            <h3 class="category-card__title">Strategy</h3>
+            <p class="category-card__text">Plan, build and outsmart rivals.</p>
+          </a>
+
+        </div><!-- /.category-grid -->
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         E. SPECIAL OFFERS
+         ============================================================ -->
+    <section class="offers section" id="offers" aria-labelledby="offers-title">
+      <div class="container">
+
+        <header class="section__header">
+          <p class="section__eyebrow">Limited Time</p>
+          <h2 class="section__title" id="offers-title">Winter Sale – Special Offers</h2>
+          <p class="section__subtitle">Deals end 31 December 2026. Don't miss out.</p>
+        </header>
+
+        <div class="offer-grid">
+
+          <!-- Offer 1: Civilization VI -->
+          <article class="offer-card">
+            <span class="badge badge--discount badge--large">-75%</span>
+            <img class="offer-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/289070/header.jpg" alt="Sid Meier's Civilization VI cover art" width="460" height="215" loading="lazy">
+            <div class="offer-card__body">
+              <h3 class="offer-card__title">Sid Meier's Civilization VI</h3>
+              <p class="offer-card__tag">Strategy · PC</p>
+              <p class="price">
+                <del class="price__original">$59.99</del>
+                <strong class="price__current">$14.99</strong>
+              </p>
+              <p class="offer-card__timer">Limited-time deal</p>
+            </div>
+          </article>
+
+          <!-- Offer 2: Hogwarts Legacy -->
+          <article class="offer-card">
+            <span class="badge badge--discount badge--large">-60%</span>
+            <img class="offer-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/990080/header.jpg" alt="Hogwarts Legacy cover art" width="460" height="215" loading="lazy">
+            <div class="offer-card__body">
+              <h3 class="offer-card__title">Hogwarts Legacy</h3>
+              <p class="offer-card__tag">Action RPG · PC · PlayStation · Xbox</p>
+              <p class="price">
+                <del class="price__original">$59.99</del>
+                <strong class="price__current">$23.99</strong>
+              </p>
+              <p class="offer-card__timer">Limited-time deal</p>
+            </div>
+          </article>
+
+          <!-- Offer 3: Cyberpunk 2077 -->
+          <article class="offer-card">
+            <span class="badge badge--discount badge--large">-50%</span>
+            <img class="offer-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Cyberpunk 2077 cover art" width="460" height="215" loading="lazy">
+            <div class="offer-card__body">
+              <h3 class="offer-card__title">Cyberpunk 2077</h3>
+              <p class="offer-card__tag">RPG · PC · PlayStation · Xbox</p>
+              <p class="price">
+                <del class="price__original">$59.99</del>
+                <strong class="price__current">$29.99</strong>
+              </p>
+              <p class="offer-card__timer">Limited-time deal</p>
+            </div>
+          </article>
+
+        </div><!-- /.offer-grid -->
+
+        <div class="section__footer">
+          <a href="#" class="btn btn--primary btn--large">View All Offers</a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         F. BEST SELLERS
+         Ratings are sample values for the demo.
+         ============================================================ -->
+    <section class="bestsellers section" id="bestsellers" aria-labelledby="bestsellers-title">
+      <div class="container">
+
+        <header class="section__header">
+          <h2 class="section__title" id="bestsellers-title">Best Sellers</h2>
+          <p class="section__subtitle">What players are buying right now.</p>
+        </header>
+
+        <ol class="bestseller-list">
+
+          <li class="bestseller-card">
+            <span class="bestseller-card__rank">1</span>
+            <img class="bestseller-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg" alt="Baldur's Gate 3 cover art" width="460" height="215" loading="lazy">
+            <div class="bestseller-card__body">
+              <h3 class="bestseller-card__title">Baldur's Gate 3</h3>
+              <p class="rating" aria-label="Rated 4.9 out of 5"><span class="rating__star" aria-hidden="true">★</span> 4.9</p>
+              <p class="price"><strong class="price__current">$59.99</strong></p>
+            </div>
+          </li>
+
+          <li class="bestseller-card">
+            <span class="bestseller-card__rank">2</span>
+            <img class="bestseller-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2 cover art" width="460" height="215" loading="lazy">
+            <div class="bestseller-card__body">
+              <h3 class="bestseller-card__title">Red Dead Redemption 2</h3>
+              <p class="rating" aria-label="Rated 4.9 out of 5"><span class="rating__star" aria-hidden="true">★</span> 4.9</p>
+              <p class="price">
+                <del class="price__original">$59.99</del>
+                <strong class="price__current">$23.99</strong>
+              </p>
+            </div>
+          </li>
+
+          <li class="bestseller-card">
+            <span class="bestseller-card__rank">3</span>
+            <img class="bestseller-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg" alt="Elden Ring cover art" width="460" height="215" loading="lazy">
+            <div class="bestseller-card__body">
+              <h3 class="bestseller-card__title">Elden Ring</h3>
+              <p class="rating" aria-label="Rated 4.8 out of 5"><span class="rating__star" aria-hidden="true">★</span> 4.8</p>
+              <p class="price">
+                <del class="price__original">$59.99</del>
+                <strong class="price__current">$41.99</strong>
+              </p>
+            </div>
+          </li>
+
+          <li class="bestseller-card">
+            <span class="bestseller-card__rank">4</span>
+            <img class="bestseller-card__cover" src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg" alt="Grand Theft Auto V cover art" width="460" height="215" loading="lazy">
+            <div class="bestseller-card__body">
+              <h3 class="bestseller-card__title">Grand Theft Auto V</h3>
+              <p class="rating" aria-label="Rated 4.7 out of 5"><span class="rating__star" aria-hidden="true">★</span> 4.7</p>
+              <p class="price">
+                <del class="price__original">$29.99</del>
+                <strong class="price__current">$14.99</strong>
+              </p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         G. WHY CHOOSE US
+         ============================================================ -->
+    <section class="why-us section" id="about" aria-labelledby="why-title">
+      <div class="container">
+
+        <header class="section__header">
+          <h2 class="section__title" id="why-title">Why Choose GameVault</h2>
+          <p class="section__subtitle">Built by gamers, for gamers.</p>
+        </header>
+
+        <div class="feature-grid">
+
+          <article class="feature">
+            <span class="feature__icon" aria-hidden="true">🔒</span>
+            <h3 class="feature__title">Secure Payments</h3>
+            <p class="feature__text">Your checkout is protected with industry-standard security.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon" aria-hidden="true">⚡</span>
+            <h3 class="feature__title">Instant Digital Delivery</h3>
+            <p class="feature__text">Get your game key right after purchase and start playing.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon" aria-hidden="true">💸</span>
+            <h3 class="feature__title">Affordable Prices</h3>
+            <p class="feature__text">Regular discounts and seasonal sales on top titles.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon" aria-hidden="true">✅</span>
+            <h3 class="feature__title">Genuine Game Keys</h3>
+            <p class="feature__text">Every key is sourced from authorised publishers and partners.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon" aria-hidden="true">🎧</span>
+            <h3 class="feature__title">Customer Support</h3>
+            <p class="feature__text">A friendly support team ready to help when you need it.</p>
+          </article>
+
+        </div><!-- /.feature-grid -->
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         H. NEWSLETTER
+         Placeholder form – nothing is submitted or stored.
+         ============================================================ -->
+    <section class="newsletter section" aria-labelledby="newsletter-title">
+      <div class="container newsletter__inner">
+        <div class="newsletter__content">
+          <h2 class="newsletter__title" id="newsletter-title">Never Miss a Deal</h2>
+          <p class="newsletter__text">Subscribe for new releases, exclusive discounts and sale alerts.</p>
+        </div>
+
+        <form class="newsletter__form" action="#">
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input class="newsletter__input" type="email" id="newsletter-email" name="email" placeholder="Enter your email address">
+          <button class="btn btn--primary" type="button">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       I. FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer__grid">
+
+        <!-- About -->
+        <section class="footer__col footer__col--about" aria-labelledby="footer-about">
+          <a href="#home" class="logo">
+            <span class="logo__mark" aria-hidden="true">🎮</span>
+            <span class="logo__text">GameVault</span>
+          </a>
+          <h2 class="visually-hidden" id="footer-about">About GameVault</h2>
+          <p class="footer__text">
+            GameVault is a demo gaming marketplace concept for discovering great games
+            across PC, PlayStation and Xbox.
+          </p>
+        </section>
+
+        <!-- Shop links -->
+        <nav class="footer__col" aria-labelledby="footer-shop">
+          <h2 class="footer__heading" id="footer-shop">Shop</h2>
+          <ul class="footer__list">
+            <li><a href="#store">Store</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#bestsellers">Best Sellers</a></li>
+          </ul>
+        </nav>
+
+        <!-- Customer support -->
+        <nav class="footer__col" aria-labelledby="footer-support">
+          <h2 class="footer__heading" id="footer-support">Customer Support</h2>
+          <ul class="footer__list">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </nav>
+
+        <!-- Social media -->
+        <nav class="footer__col" aria-labelledby="footer-social">
+          <h2 class="footer__heading" id="footer-social">Follow Us</h2>
+          <ul class="footer__list footer__list--social">
+            <li><a href="#" aria-label="GameVault on Facebook">Facebook</a></li>
+            <li><a href="#" aria-label="GameVault on X (Twitter)">X (Twitter)</a></li>
+            <li><a href="#" aria-label="GameVault on Instagram">Instagram</a></li>
+            <li><a href="#" aria-label="GameVault on YouTube">YouTube</a></li>
+            <li><a href="#" aria-label="GameVault on Discord">Discord</a></li>
+          </ul>
+        </nav>
+
+      </div><!-- /.footer__grid -->
+
+      <!-- Copyright + demo notice -->
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 GameVault. All rights reserved.</p>
+        <p class="footer__notice">Frontend demo only – no real purchases, accounts or payments.</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
